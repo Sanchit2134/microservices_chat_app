@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Document } from "mongoose";
 export interface IMessage extends Document {
     chatId: string;
     sender: string;
@@ -13,9 +13,9 @@ export interface IMessage extends Document {
     createdAt: Date;
     updatedAt: Date;
 }
-export declare const Message: mongoose.Model<IMessage, {}, {}, {}, mongoose.Document<unknown, {}, IMessage, {}, mongoose.DefaultSchemaOptions> & IMessage & {
+export declare const Message: mongoose.Model<IMessage, {}, {}, {}, mongoose.Document<unknown, {}, IMessage, {}, mongoose.DefaultSchemaOptions> & IMessage & Required<{
     _id: mongoose.Types.ObjectId;
-} & {
+}> & {
     __v: number;
 } & {
     id: string;

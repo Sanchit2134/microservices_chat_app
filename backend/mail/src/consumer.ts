@@ -1,10 +1,8 @@
-import express, { json } from 'express';
 import dotenv from 'dotenv';
 import amqp from 'amqplib';
 import nodemailer from 'nodemailer';
 
 dotenv.config();
-const app = express();
  
 export const startSendOtpConsumer = async () => {
     try {
@@ -56,7 +54,3 @@ export const startSendOtpConsumer = async () => {
         console.error('Error connecting to RabbitMQ:', error);
     }
 }
-
-app.listen(process.env.PORT, () => {
-  console.log(`Mail service is running on port ${process.env.PORT}`);
-});

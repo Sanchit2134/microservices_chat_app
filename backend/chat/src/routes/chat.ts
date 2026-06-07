@@ -6,7 +6,9 @@ import { upload } from "../middleware/multer.js";
 const router = Router();
 
 router.post("/chat/new", isAuth, createChat);
-router.get('/chat/all', isAuth, getAllChats)
-router.post('/message', isAuth, upload.single('image'), sendMessage)
-router.get('message/:chatId', isAuth, getMessagesByChat)
+router.get('/chat/all', isAuth, getAllChats);
+router.get('/chats', isAuth, getAllChats);
+router.post('/message', isAuth, upload.single('image'), sendMessage);
+router.get('/message/:chatId', isAuth, getMessagesByChat);
+router.get('/messages/:chatId', isAuth, getMessagesByChat);
 export default router;

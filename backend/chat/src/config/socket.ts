@@ -12,6 +12,11 @@ const io= new Server(server,{
 })
 
 const userSocketMap:Record<string, string> = {};
+
+export const getReciverSocketId = (reciverId: string): string | undefined =>{
+    return userSocketMap[reciverId]
+}
+
 io.on("connection",(socket:Socket)=>{
     console.log("User connection", socket.id)
 
@@ -34,8 +39,8 @@ io.on("connection",(socket:Socket)=>{
     })
 
     socket.on("stopTyping",(data)=>{
-        console.log(`User ${data.userId} stopped typing in chat ${data.childId}`)
-        socket.to(data.childId).emit("userStopTying", {
+        console.log(`User ${data.userId} stopped typing in chat ${data.chatId}`)
+        socket.to(data.chatId).emit("userStoppedTyping", {
             chatId: data.chatId,
             userId: data.userId
         })

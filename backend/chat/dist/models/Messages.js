@@ -1,4 +1,4 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema, Document } from "mongoose";
 const schema = new Schema({
     chatId: { type: String, ref: 'Chat', required: true },
     sender: { type: String, required: true },

@@ -73,10 +73,10 @@ export const getUserById = TryCatch(async (req, res) => {
     return res.status(200).json({ user });
 });
 export const getAllUsers = TryCatch(async (req, res) => {
-    const user = await User.find();
-    if (!user) {
+    const users = await User.find();
+    if (!users) {
         return res.status(404).json({ message: 'No users found' });
     }
-    res.status(200).json(user);
+    res.status(200).json({ users });
 });
 //# sourceMappingURL=users.js.map
